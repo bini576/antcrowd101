@@ -1,0 +1,163 @@
+services:
+  - type: web
+    name: antcrowd-auth
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/auth-service/Dockerfile
+    dockerContext: ./services/auth-service
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: PORT, value: "8080" }
+      - { key: COOKIE_SECURE, value: "true" }
+      - { key: COOKIE_SAME_SITE, value: lax }
+      - { key: EMAIL_PROVIDER, value: brevo }
+      - { key: SMTP_HOST, value: smtp-relay.brevo.com }
+      - { key: SMTP_PORT, value: "587" }
+      - { key: SMTP_SECURE, value: "false" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: JWT_SECRET, sync: false }
+      - { key: TWO_FACTOR_ENCRYPTION_SECRET, sync: false }
+      - { key: INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: SMTP_USER, sync: false }
+      - { key: SMTP_PASS, sync: false }
+      - { key: SMTP_FROM, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+      - { key: FRONTEND_BASE_URL, sync: false }
+      - { key: PUBLIC_AUTH_BASE_URL, sync: false }
+  - type: web
+    name: antcrowd-vdp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/vdp-service/Dockerfile
+    dockerContext: ./services/vdp-service
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: PORT, value: "8001" }
+      - { key: MIGRATE_ON_START, value: "true" }
+      - { key: MINIO_USE_SSL, value: "true" }
+      - { key: AUTH_SESSION_COOKIE_NAME, value: antcrowd_session }
+      - { key: DB_DSN, sync: false }
+      - { key: JWT_SECRET, sync: false }
+      - { key: MINIO_ENDPOINT, sync: false }
+      - { key: MINIO_BUCKET, sync: false }
+      - { key: MINIO_ACCESS_KEY, sync: false }
+      - { key: MINIO_SECRET_KEY, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGIN, sync: false }
+  - type: web
+    name: antcrowd-pen
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/pen-service/backend/Dockerfile
+    dockerContext: ./services/pen-service/backend
+    envVars:
+      - { key: PORT, value: "8002" }
+      - { key: DB_DSN, sync: false }
+      - { key: JWT_SECRET, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ALLOW_ORIGINS, sync: false }
+  - type: web
+    name: antcrowd-code
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/code-service/Dockerfile
+    dockerContext: ./services/code-service
+    envVars:
+      - { key: PORT, value: "8080" }
+      - { key: ADDR, value: ":8080" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGIN, sync: false }
+  - type: web
+    name: antcrowd-trust-center
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/trustCenter/Dockerfile
+    dockerContext: ./services/trustCenter
+    envVars:
+      - { key: PORT, value: "8009" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+  - type: web
+    name: antcrowd-bug-bounty
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/bug-bounty-service/Dockerfile
+    dockerContext: ./services/bug-bounty-service
+    envVars:
+      - { key: PORT, value: "8005" }
+      - { key: APP_PORT, value: "8005" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+  - type: web
+    name: antcrowd-ai-redteam
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/ai-redteam-service/Dockerfile
+    dockerContext: ./services/ai-redteam-service
+    envVars:
+      - { key: PORT, value: "8004" }
+      - { key: APP_PORT, value: "8004" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+  - type: web
+    name: antcrowd-challenge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/challenge-service/Dockerfile
+    dockerContext: ./services/challenge-service
+    envVars:
+      - { key: PORT, value: "8003" }
+      - { key: APP_PORT, value: "8003" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+  - type: web
+    name: antcrowd-training
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/training-service/backend/Dockerfile
+    dockerContext: ./services/training-service/backend
+    envVars:
+      - { key: PORT, value: "8000" }
+      - { key: ENVIRONMENT, value: production }
+      - { key: DATABASE_URL, sync: false }
+      - { key: JWT_SECRET_KEY, sync: false }
+      - { key: INITIAL_ADMIN_PASSWORD, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+  - type: web
+    name: antcrowd-security-trust
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/securityTrust/Dockerfile
+    dockerContext: ./services/securityTrust
+    envVars:
+      - { key: PORT, value: "8000" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+  - type: web
+    name: antcrowd-grc
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/GRC-service/Dockerfile
+    dockerContext: ./services/GRC-service
+    envVars:
+      - { key: PORT, value: "8000" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SECRET_KEY, sync: false }
+      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
+      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
