@@ -25,11 +25,7 @@ func NewMinIO(endpoint, accessKey, secretKey, bucket string, useSSL bool) (*MinI
 	}
 
 	ctx := context.Background()
-	exists, err := cli.BucketExists(ctx, bucket)
-	if err != nil {
-		return nil, err
-	}
-	if !exists {
+	if exists, err := cli.BucketExists(ctx, bucket); err == nil && !exists {
 		if err := cli.MakeBucket(ctx, bucket, minio.MakeBucketOptions{}); err != nil {
 			return nil, err
 		}
