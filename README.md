@@ -80,6 +80,7 @@
 - **Main Portal (`./frontend`)**: Marketing site, unified Auth/2FA flows, Researcher/Org dashboards, and Vercel Edge reverse proxy (`frontend/vercel.json`).
 - **Admin Console (`./services/admin-service/frontend`)**: Platform-admin oversight across all services (`/admin/`).
 - **Scoped Workspaces**: Dedicated Vite/React SPAs for Code Review, VDP (Org & Researcher), Pen Testing (Org, Internal, External), Training (Org & Researcher), Bug Bounty, AI Red Team, Challenge, and Trust Center.
+- **Mobile Companion (`AntCrowdResearcher`)**: Expo / React Native mobile app for security researchers ([bini576/AntCrowdResearcher](https://github.com/bini576/AntCrowdResearcher)).
 
 ---
 
@@ -122,11 +123,11 @@ Local URLs:
 
 ## Contributors & Development Team
 
-Engineered as the Capstone Graduation Project at **Bahir Dar University**, Faculty of Computing, Department of Cyber Security:
+Built equally as a collaborative team project and Capstone Graduation Project at **Bahir Dar University**, Faculty of Computing, Department of Cyber Security:
 
-- **Biniyam Ademasu Afework** ([@bini576](https://github.com/bini576)) — Security Architecture, Cloud Deployment, Core Engineering
-- **Zulkifl Seid** ([@zulkifl-seid](https://github.com/zulkifl-seid)) — Services & Platform Architecture
-- **Abela8767** ([@Abela8767](https://github.com/Abela8767)) — Security Research & Testing
+- **Biniyam Ademasu Afework** ([@bini576](https://github.com/bini576)) — Co-Creator & Full-Stack / Security Engineer
+- **Zulkifl Seid** ([@zulkifl-seid](https://github.com/zulkifl-seid)) — Co-Creator & Full-Stack / Security Engineer
+- **Abela Alemu** ([@Abela8767](https://github.com/Abela8767)) — Co-Creator & Full-Stack / Security Engineer
 
 ---
 
