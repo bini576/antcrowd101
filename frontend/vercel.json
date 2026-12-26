@@ -1,0 +1,68 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/vdp/:path*",
+      "destination": "https://antcrowd-vdp.onrender.com/api/vdp/:path*"
+    },
+    {
+      "source": "/api/trust-center/:path*",
+      "destination": "https://antcrowd-trust-center.onrender.com/api/trust-center/:path*"
+    },
+    {
+      "source": "/api/auth/:path*",
+      "destination": "https://antcrowd-auth.onrender.com/:path*"
+    },
+    {
+      "source": "/api/pen/:path*",
+      "destination": "https://antcrowd-pen.onrender.com/:path*"
+    },
+    {
+      "source": "/api/code/:path*",
+      "destination": "https://antcrowd-code.onrender.com/:path*"
+    },
+    {
+      "source": "/api/bug-bounty/:path*",
+      "destination": "https://antcrowd-bug-bounty.onrender.com/:path*"
+    },
+    {
+      "source": "/api/ai-redteam/:path*",
+      "destination": "https://antcrowd-ai-redteam.onrender.com/:path*"
+    },
+    {
+      "source": "/api/challenge/:path*",
+      "destination": "https://antcrowd-challenge.onrender.com/:path*"
+    },
+    {
+      "source": "/api/training/:path*",
+      "destination": "https://antcrowd-training.onrender.com/:path*"
+    },
+    {
+      "source": "/api/security-trust/:path*",
+      "destination": "https://antcrowd-security-trust.onrender.com/:path*"
+    },
+    {
+      "source": "/api/grc/:path*",
+      "destination": "https://antcrowd-grc.onrender.com/:path*"
+    },
+    {
+      "source": "/workspace/code",
+      "destination": "https://antcrowd-code-frontend.vercel.app/workspace/code/"
+    },
+    {
+      "source": "/workspace/code/:path*",
+      "destination": "https://antcrowd-code-frontend.vercel.app/workspace/code/:path*"
+    },
+    {
+      "source": "/admin",
+      "destination": "https://antcrowd-admin-frontend.vercel.app/admin/"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://antcrowd-admin-frontend.vercel.app/admin/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
