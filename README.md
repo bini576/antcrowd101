@@ -131,6 +131,17 @@ Built equally as a collaborative team project and Capstone Graduation Project at
 
 ---
 
+## Engineering Case Study & Live Screenshots
+
+- Read the technical case study in [`docs/CASE_STUDY.md`](docs/CASE_STUDY.md) covering the 12-service Render topology, 15 Vercel SPAs, first-party cookie proxy routing, and Neon + Backblaze B2 integration.
+- CI configuration is located at [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
+| AntCrowd Main Portal | Admin Console |
+| :---: | :---: |
+| ![AntCrowd Home](docs/screenshots/antcrowd-home.png) | ![AntCrowd Admin](docs/screenshots/antcrowd-admin.png) |
+
+---
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).

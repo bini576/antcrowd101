@@ -39,7 +39,9 @@ services/main-frontend/
 
 # Go binaries
 services/auth-service/auth-service
+services/code-service/code-service
 services/pen-service/backend/pen-service
+services/trustCenter/trust-center
 services/vdp-service/vdp-service
 
 # IDE
