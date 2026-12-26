@@ -219,7 +219,7 @@ export default function TrainerDashboard() {
 
   const handleLogout = () => {
     clearSession();
-    const base = (import.meta.env.VITE_MAIN_APP_URL || "http://localhost:5173").replace(/\/$/, "");
+    const base = (import.meta.env.VITE_MAIN_APP_URL || "").replace(/\/$/, "");
     window.location.assign(base + "/login");
   };
 

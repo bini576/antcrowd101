@@ -1,0 +1,9 @@
+{
+  "installCommand": "npm install --legacy-peer-deps",
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/bug-bounty && cp -r dist/. dist_out/workspace/bug-bounty/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/bug-bounty/:path*", "destination": "/workspace/bug-bounty/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

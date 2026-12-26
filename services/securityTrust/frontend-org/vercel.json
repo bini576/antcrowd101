@@ -1,0 +1,9 @@
+{
+  "installCommand": "npm install --legacy-peer-deps",
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/trust-org && cp -r dist/. dist_out/workspace/trust-org/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/trust-org/:path*", "destination": "/workspace/trust-org/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

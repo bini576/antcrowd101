@@ -10,7 +10,7 @@ function formatDate(value) {
 }
 
 export default function BugBountyWorkspacePage() {
-  const workspaceUrl = import.meta.env.VITE_BUG_BOUNTY_WORKSPACE_URL || "http://localhost:8089/workspace/bug-bounty/";
+  const workspaceUrl = import.meta.env.VITE_BUG_BOUNTY_WORKSPACE_URL || "/workspace/bug-bounty/";
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig(({ command }) => ({
-  base: command === "serve" ? "/" : "./",
+  base: command === "serve" ? "/" : "/workspace/pen/internal/",
   plugins: [react()],
   resolve: {
     alias: {

@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-configs:
+    name: Validate Render & Vercel Configs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate JSON & YAML syntax
+        run: |
+          pip install pyyaml
+          python -c "
+          import glob, json, yaml
+          yaml.safe_load(open('render.yaml'))
+          for path in glob.glob('**/vercel.json', recursive=True):
+              json.load(open(path))
+              print('Validated', path)
+          "
+
+  frontend-build:
+    name: Build Main & Admin Frontends
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build main frontend
+        working-directory: frontend
+        run: npm ci && npm run build
+      - name: Build admin frontend
+        working-directory: services/admin-service/frontend
+        run: npm ci && npm run build
+
+  go-services:
+    name: Build & Test Go Services
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service:
+          - path: services/vdp-service
+            go: "1.23"
+          - path: services/pen-service/backend
+            go: "1.22"
+          - path: services/code-service
+            go: "1.22"
+          - path: services/trustCenter
+            go: "1.22"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.service.go }}
+      - name: Build & test ${{ matrix.service.path }}
+        working-directory: ${{ matrix.service.path }}
+        run: go build ./... && go test ./...
+
+  python-syntax:
+    name: Check Python Services Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile-check Python FastAPI services
+        run: |
+          python -m compileall -q \
+            services/bug-bounty-service/src \
+            services/ai-redteam-service/src \
+            services/challenge-service/src \
+            services/training-service/backend/app \
+            services/securityTrust/app \
+            services/GRC-service/app

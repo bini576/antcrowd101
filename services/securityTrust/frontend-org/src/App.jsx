@@ -59,7 +59,7 @@ function Sidebar({ user, page, setPage }) {
           style={{ background: "none", border: "none", width: "100%", textAlign: "left", cursor: "pointer", fontFamily: "inherit" }}
           onClick={async () => {
             try { await fetch("/api/auth/logout", { method: "POST", credentials: "include" }); } catch(e) { console.error(e); }
-            const url = (import.meta.env.VITE_MAIN_APP_URL || "http://localhost:5173").replace(/\/$/, "") + "/login";
+            const url = (import.meta.env.VITE_MAIN_APP_URL || "").replace(/\/$/, "") + "/login";
             window.location.assign(url);
           }}
         >↪ Sign Out</button>

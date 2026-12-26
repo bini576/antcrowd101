@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/vdp/researcher && cp -r dist/. dist_out/workspace/vdp/researcher/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/vdp/researcher/:path*", "destination": "/workspace/vdp/researcher/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

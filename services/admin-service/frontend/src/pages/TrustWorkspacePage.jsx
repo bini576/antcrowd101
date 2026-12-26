@@ -10,7 +10,7 @@ function formatDate(value) {
 }
 
 export default function TrustWorkspacePage() {
-  const workspaceUrl = import.meta.env.VITE_TRUST_WORKSPACE_URL || "http://localhost:8089/workspace/trust-admin/";
+  const workspaceUrl = import.meta.env.VITE_TRUST_WORKSPACE_URL || "/workspace/trust-admin/";
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

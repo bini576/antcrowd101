@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { brandAssets } from '@ant-ui';
+import { PlatformWakeBanner } from '../components/PlatformWakeBanner';
 import { PRODUCT_GET_STARTED_URL } from '../constants/productCta';
 
 /* ── Data ────────────────────────────────────────────────────────── */
@@ -94,7 +95,8 @@ export default function Home() {
       {/* ── Header ── */}
       <header className="border-b border-slate-800/60">
         {/* Top links */}
-        <div className="max-w-7xl mx-auto flex justify-end gap-5 px-6 py-2 text-xs text-slate-400">
+        <div className="max-w-7xl mx-auto flex items-center justify-end gap-5 px-6 py-2 text-xs text-slate-400">
+          <PlatformWakeBanner compact />
           <Link to="/researchers/login" className="hover:text-amber-400 transition">Researcher Sign In</Link>
           <Link to="/login" className="hover:text-amber-400 transition">Organization Sign In</Link>
           <Link to="/company/contact" className="hover:text-amber-400 transition">Contact Us</Link>

@@ -10,7 +10,7 @@ function formatDate(value) {
 }
 
 export default function ChallengeWorkspacePage() {
-  const workspaceUrl = import.meta.env.VITE_CHALLENGE_WORKSPACE_URL || "http://localhost:8089/workspace/challenge/";
+  const workspaceUrl = import.meta.env.VITE_CHALLENGE_WORKSPACE_URL || "/workspace/challenge/";
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

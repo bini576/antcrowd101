@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/pen/internal && cp -r dist/. dist_out/workspace/pen/internal/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/pen/internal/:path*", "destination": "/workspace/pen/internal/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

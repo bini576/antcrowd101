@@ -90,7 +90,7 @@ function Sidebar({user,activeSection,onNav,sections}){
         type="button"
         onClick={async () => {
           try { await fetch(LOGOUT_URL, { method: "POST", credentials: "include" }); } catch(e) { console.error(e); }
-          const base = (import.meta.env.VITE_MAIN_APP_URL || "http://localhost:5173").replace(/\/$/, "");
+          const base = (import.meta.env.VITE_MAIN_APP_URL || "").replace(/\/$/, "");
           window.location.assign(base + "/login");
         }}
         style={{ background: "transparent", border: "none", color: "#94a3b8", fontSize: "12px", fontWeight: "600", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px", padding: 0 }}

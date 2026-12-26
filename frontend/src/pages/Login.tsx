@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { PlatformWakeBanner } from '../components/PlatformWakeBanner';
 import type { AuthUser } from '../auth/types';
 import { useAuth } from '../auth/AuthContext';
 import { login, resolvePostLoginPath, verifyTwoFactorLogin } from '../services/authApi';
@@ -152,6 +153,7 @@ export function SharedLoginPage({ defaultAccountType = 'organization' }: { defau
             </div>
 
             {error && <div className="rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm px-4 py-3">{error}</div>}
+            <PlatformWakeBanner />
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <OtpInput value={otpValue} onChange={setOtpValue} onComplete={submitOtp} disabled={isSubmitting} />
@@ -232,6 +234,7 @@ export function SharedLoginPage({ defaultAccountType = 'organization' }: { defau
             </div>
 
             {error && <div className="rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm px-4 py-3">{error}</div>}
+            <PlatformWakeBanner />
 
             <form className="space-y-4" onSubmit={handleSubmit}>
               {/* Email */}

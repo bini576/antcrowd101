@@ -12,6 +12,8 @@ dist/
 .env.local
 .env.*.local
 .vite/
+.vite-cache/
+**/vite.config.js.timestamp-*
 *.py[cod]
 .venv/
 coverage/

@@ -11,7 +11,7 @@ function formatDate(value) {
 
 export default function VdpWorkspacePage() {
   const vdpOrgAdminUrl = import.meta.env.VITE_VDP_ORG_ADMIN_URL || "/workspace/vdp/org/";
-  const vdpPublicUrl = import.meta.env.VITE_VDP_PUBLIC_URL || "http://localhost:5284";
+  const vdpPublicUrl = import.meta.env.VITE_VDP_PUBLIC_URL || "/workspace/vdp/researcher/";
   const [session, setSession] = useState({ email: "platform-admin@antcrowd.local", password: "Antcrowd123!" });
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(false);

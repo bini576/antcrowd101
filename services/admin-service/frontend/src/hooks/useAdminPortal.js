@@ -182,7 +182,7 @@ export function useAdminPortal() {
     setOrganizationApprovalQueue([]);
     setInfo("Logged out.");
     void authAdminApi.logout().catch(() => null).finally(() => {
-      const mainAppLoginUrl = (import.meta.env.VITE_MAIN_APP_URL || "http://localhost:5173").replace(/\/$/, "") + "/login";
+      const mainAppLoginUrl = (import.meta.env.VITE_MAIN_APP_URL || "").replace(/\/$/, "") + "/login";
       window.location.assign(mainAppLoginUrl);
     });
   }

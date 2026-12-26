@@ -1,0 +1,9 @@
+{
+  "installCommand": "npm install --legacy-peer-deps",
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/ai-redteam && cp -r dist/. dist_out/workspace/ai-redteam/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/ai-redteam/:path*", "destination": "/workspace/ai-redteam/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

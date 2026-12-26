@@ -10,7 +10,7 @@ function formatDate(value) {
 }
 
 export default function CodeWorkspacePage() {
-  const workspaceUrl = import.meta.env.VITE_CODE_WORKSPACE_URL || "http://localhost:5173/workspace/code/";
+  const workspaceUrl = import.meta.env.VITE_CODE_WORKSPACE_URL || "/workspace/code/";
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

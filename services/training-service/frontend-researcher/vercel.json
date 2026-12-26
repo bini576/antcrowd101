@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/training/researcher && cp -r dist/. dist_out/workspace/training/researcher/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/training/researcher/:path*", "destination": "/workspace/training/researcher/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

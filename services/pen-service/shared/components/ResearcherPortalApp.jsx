@@ -183,7 +183,7 @@ export default function ResearcherPortalApp() {
     setFindings([]);
     setNotifications([]);
     setEarnings({ totalEarned: 0, pendingPayouts: 0, paidHistory: [], pendingFindings: [] });
-    const mainAppLoginUrl = (import.meta.env.VITE_MAIN_APP_URL || "http://localhost:5173").replace(/\/$/, "") + "/login";
+    const mainAppLoginUrl = (import.meta.env.VITE_MAIN_APP_URL || "").replace(/\/$/, "") + "/login";
     window.location.assign(mainAppLoginUrl);
   }
 

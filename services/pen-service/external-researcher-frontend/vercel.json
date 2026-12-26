@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/pen/external && cp -r dist/. dist_out/workspace/pen/external/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/pen/external/:path*", "destination": "/workspace/pen/external/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

@@ -10,7 +10,7 @@ function formatDate(value) {
 }
 
 export default function AiRedteamWorkspacePage() {
-  const workspaceUrl = import.meta.env.VITE_AI_REDTEAM_WORKSPACE_URL || "http://localhost:8089/workspace/ai-redteam/";
+  const workspaceUrl = import.meta.env.VITE_AI_REDTEAM_WORKSPACE_URL || "/workspace/ai-redteam/";
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

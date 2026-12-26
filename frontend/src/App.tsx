@@ -77,7 +77,7 @@ function AdminPortalRedirect() {
   const configured = (import.meta.env.VITE_PEN_ADMIN_PORTAL_URL ?? '/admin/').trim();
   const target = /^https?:\/\//i.test(configured)
     ? configured
-    : `http://localhost:8089${configured.startsWith('/') ? configured : `/${configured}`}`;
+    : configured.startsWith('/') ? configured : `/${configured}`;
 
   useEffect(() => {
     window.location.assign(target);
@@ -86,7 +86,7 @@ function AdminPortalRedirect() {
   return (
     <SimplePage
       title="Opening Admin Console..."
-      description="If redirect does not start automatically, use http://localhost:8089/admin/."
+      description={`If redirect does not start automatically, open ${target}.`}
     />
   );
 }
