@@ -49,11 +49,19 @@
       "destination": "https://antcrowd-pen-org-frontend.vercel.app/workspace/pen/org/"
     },
     {
+      "source": "/workspace/pen/org/",
+      "destination": "https://antcrowd-pen-org-frontend.vercel.app/workspace/pen/org/"
+    },
+    {
       "source": "/workspace/pen/org/:path*",
       "destination": "https://antcrowd-pen-org-frontend.vercel.app/workspace/pen/org/:path*"
     },
     {
       "source": "/workspace/pen/internal",
+      "destination": "https://antcrowd-pen-int-frontend.vercel.app/workspace/pen/internal/"
+    },
+    {
+      "source": "/workspace/pen/internal/",
       "destination": "https://antcrowd-pen-int-frontend.vercel.app/workspace/pen/internal/"
     },
     {
@@ -65,11 +73,19 @@
       "destination": "https://antcrowd-pen-ext-frontend.vercel.app/workspace/pen/external/"
     },
     {
+      "source": "/workspace/pen/external/",
+      "destination": "https://antcrowd-pen-ext-frontend.vercel.app/workspace/pen/external/"
+    },
+    {
       "source": "/workspace/pen/external/:path*",
       "destination": "https://antcrowd-pen-ext-frontend.vercel.app/workspace/pen/external/:path*"
     },
     {
       "source": "/workspace/training/org",
+      "destination": "https://antcrowd-training-org-frontend.vercel.app/workspace/training/org/"
+    },
+    {
+      "source": "/workspace/training/org/",
       "destination": "https://antcrowd-training-org-frontend.vercel.app/workspace/training/org/"
     },
     {
@@ -81,11 +97,19 @@
       "destination": "https://antcrowd-training-res-frontend.vercel.app/workspace/training/researcher/"
     },
     {
+      "source": "/workspace/training/researcher/",
+      "destination": "https://antcrowd-training-res-frontend.vercel.app/workspace/training/researcher/"
+    },
+    {
       "source": "/workspace/training/researcher/:path*",
       "destination": "https://antcrowd-training-res-frontend.vercel.app/workspace/training/researcher/:path*"
     },
     {
       "source": "/workspace/vdp/org",
+      "destination": "https://antcrowd-vdp-org-frontend.vercel.app/workspace/vdp/org/"
+    },
+    {
+      "source": "/workspace/vdp/org/",
       "destination": "https://antcrowd-vdp-org-frontend.vercel.app/workspace/vdp/org/"
     },
     {
@@ -97,11 +121,19 @@
       "destination": "https://antcrowd-vdp-public-frontend.vercel.app/workspace/vdp/researcher/"
     },
     {
+      "source": "/workspace/vdp/researcher/",
+      "destination": "https://antcrowd-vdp-public-frontend.vercel.app/workspace/vdp/researcher/"
+    },
+    {
       "source": "/workspace/vdp/researcher/:path*",
       "destination": "https://antcrowd-vdp-public-frontend.vercel.app/workspace/vdp/researcher/:path*"
     },
     {
       "source": "/workspace/bug-bounty",
+      "destination": "https://antcrowd-bug-bounty-frontend.vercel.app/workspace/bug-bounty/"
+    },
+    {
+      "source": "/workspace/bug-bounty/",
       "destination": "https://antcrowd-bug-bounty-frontend.vercel.app/workspace/bug-bounty/"
     },
     {
@@ -113,11 +145,19 @@
       "destination": "https://antcrowd-ai-redteam-frontend.vercel.app/workspace/ai-redteam/"
     },
     {
+      "source": "/workspace/ai-redteam/",
+      "destination": "https://antcrowd-ai-redteam-frontend.vercel.app/workspace/ai-redteam/"
+    },
+    {
       "source": "/workspace/ai-redteam/:path*",
       "destination": "https://antcrowd-ai-redteam-frontend.vercel.app/workspace/ai-redteam/:path*"
     },
     {
       "source": "/workspace/challenge",
+      "destination": "https://antcrowd-challenge-frontend.vercel.app/workspace/challenge/"
+    },
+    {
+      "source": "/workspace/challenge/",
       "destination": "https://antcrowd-challenge-frontend.vercel.app/workspace/challenge/"
     },
     {
@@ -129,11 +169,19 @@
       "destination": "https://antcrowd-code-frontend.vercel.app/workspace/code/"
     },
     {
+      "source": "/workspace/code/",
+      "destination": "https://antcrowd-code-frontend.vercel.app/workspace/code/"
+    },
+    {
       "source": "/workspace/code/:path*",
       "destination": "https://antcrowd-code-frontend.vercel.app/workspace/code/:path*"
     },
     {
       "source": "/workspace/trust-admin",
+      "destination": "https://antcrowd-trust-admin-frontend.vercel.app/workspace/trust-admin/"
+    },
+    {
+      "source": "/workspace/trust-admin/",
       "destination": "https://antcrowd-trust-admin-frontend.vercel.app/workspace/trust-admin/"
     },
     {
@@ -145,11 +193,19 @@
       "destination": "https://antcrowd-trust-org-frontend.vercel.app/workspace/trust-org/"
     },
     {
+      "source": "/workspace/trust-org/",
+      "destination": "https://antcrowd-trust-org-frontend.vercel.app/workspace/trust-org/"
+    },
+    {
       "source": "/workspace/trust-org/:path*",
       "destination": "https://antcrowd-trust-org-frontend.vercel.app/workspace/trust-org/:path*"
     },
     {
       "source": "/admin",
+      "destination": "https://antcrowd-admin-frontend.vercel.app/admin/"
+    },
+    {
+      "source": "/admin/",
       "destination": "https://antcrowd-admin-frontend.vercel.app/admin/"
     },
     {
