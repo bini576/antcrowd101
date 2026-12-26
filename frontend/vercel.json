@@ -13,6 +13,10 @@
       "destination": "https://antcrowd-auth.onrender.com/:path*"
     },
     {
+      "source": "/api/pen-researcher/:path*",
+      "destination": "https://antcrowd-pen-researcher.onrender.com/:path*"
+    },
+    {
       "source": "/api/pen/:path*",
       "destination": "https://antcrowd-pen.onrender.com/:path*"
     },

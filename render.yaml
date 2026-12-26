@@ -145,6 +145,36 @@ services:
         sync: false
 
   - type: web
+    name: antcrowd-pen-researcher
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/pen-service/researcher-backend/Dockerfile
+    dockerContext: ./services/pen-service/researcher-backend
+    healthCheckPath: /ready
+    envVars:
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: "8087"
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: JWT_SECRET
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DB_DSN
+        fromService:
+          type: web
+          name: antcrowd-pen
+          envVarKey: DB_DSN
+
+  - type: web
     name: antcrowd-code
     runtime: docker
     plan: free
