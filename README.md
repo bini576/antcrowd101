@@ -29,19 +29,19 @@
                     │      Vercel Edge Same-Origin Proxy       │
                     │         https://antcrowd.vercel.app      │
                     │  • First-party HttpOnly/SameSite cookies │
-                    │  • /api/* -> 11 Render Docker APIs       │
+                    │  • /api/* -> 12 Render Docker APIs       │
                     │  • /workspace/* & /admin/* -> 14 SPAs    │
                     └────────────────────┬─────────────────────┘
                                          │ HTTPS
        ┌─────────────────────────────────┼─────────────────────────────────┐
        ▼                                 ▼                                 ▼
 ┌──────────────────────┐      ┌──────────────────────┐      ┌──────────────────────┐
-│     Auth Service     │      │    Go Services (4)   │      │ Python FastAPI (6)   │
-│   Node.js / Express  │      │ • antcrowd-vdp       │      │ • bug-bounty         │
-│   JWT + 2FA + CSRF   │◄─────┤ • antcrowd-pen       │◄─────┤ • ai-redteam         │
-│   Brevo SMTP Relay   │      │ • antcrowd-code      │      │ • challenge          │
-└──────────┬───────────┘      │ • antcrowd-trust-ctr │      │ • training           │
-           │                  └──────────┬───────────┘      │ • security-trust     │
+│     Auth Service     │      │    Go Services (5)   │      │ Python FastAPI (6)   │
+│   Node.js / Express  │      │ • vdp & pen          │      │ • bug-bounty         │
+│   JWT + 2FA + CSRF   │◄─────┤ • pen-researcher     │◄─────┤ • ai-redteam         │
+│   Brevo SMTP Relay   │      │ • code & trust-ctr   │      │ • challenge          │
+└──────────┬───────────┘      └──────────┬───────────┘      │ • training           │
+           │                             │                  │ • security-trust     │
            │                             │                  │ • grc-service        │
            │                             │                  └──────────┬───────────┘
            └─────────────────────────────┼─────────────────────────────┘
@@ -58,13 +58,14 @@
 
 ## Microservices & Frontends
 
-### Backend APIs (11 Active Services on Render)
+### Backend APIs (12 Active Services on Render)
 
 | Service | Runtime | Port | Database | Key Responsibilities |
 |---|---|---|---|---|
 | **Auth Service** | Node.js / Express | `8080` | `auth_db` | Centralized auth, CSRF tokens, email verification, TOTP/email 2FA, session introspection, RBAC |
 | **VDP Service** | Go / Gin | `8001` | `vdp` | Vulnerability disclosure intake, triage workflows, SLA escalation, Backblaze B2 S3 attachments |
 | **Pen-Testing Service** | Go (`net/http`) | `8002` | `pen_db` | Penetration test engagements, researcher applications, findings, leaderboard & payouts |
+| **Pen Researcher API** | Go (`net/http`) | `8087` | `pen_db` | Researcher-facing pen-testing API (`/api/pen-researcher`) for web & mobile clients |
 | **Code Review Service** | Go (`net/http`) | `8080` | `code_db` | Code audit requests, compliance summary, notification and reviewer workflows |
 | **Trust Center** | Go (`net/http`) | `8009` | `trust_center_db` | Public demo requests and trust-center submission intake |
 | **Bug Bounty Service** | Python / FastAPI | `8005` | `bug_bounty_db` | Scoped bounty programs, researcher joins, submission scoring, payout tracking |
