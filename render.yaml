@@ -1,3 +1,37 @@
+envVarGroups:
+  - name: antcrowd-shared-auth
+    envVars:
+      - key: AUTH_SESSION_COOKIE_NAME
+        value: antcrowd_session
+      - key: AUTH_SERVICE_INTROSPECT_URL
+        value: https://antcrowd-auth.onrender.com/session/introspect
+      - key: AUTH_SERVICE_BASE_URL
+        value: https://antcrowd-auth.onrender.com
+
+  - name: antcrowd-shared-cors
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://antcrowd.vercel.app
+      - key: CORS_ORIGIN
+        value: https://antcrowd.vercel.app
+      - key: CORS_ALLOW_ORIGINS
+        value: https://antcrowd.vercel.app
+      - key: FRONTEND_BASE_URL
+        value: https://antcrowd.vercel.app
+
+  - name: antcrowd-brevo-smtp
+    envVars:
+      - key: EMAIL_PROVIDER
+        value: brevo
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        value: a8ad77001@smtp-brevo.com
+
 services:
   - type: web
     name: antcrowd-auth
@@ -5,159 +39,282 @@ services:
     plan: free
     dockerfilePath: ./services/auth-service/Dockerfile
     dockerContext: ./services/auth-service
+    healthCheckPath: /ready
     envVars:
-      - { key: NODE_ENV, value: production }
-      - { key: PORT, value: "8080" }
-      - { key: COOKIE_SECURE, value: "true" }
-      - { key: COOKIE_SAME_SITE, value: lax }
-      - { key: EMAIL_PROVIDER, value: brevo }
-      - { key: SMTP_HOST, value: smtp-relay.brevo.com }
-      - { key: SMTP_PORT, value: "587" }
-      - { key: SMTP_SECURE, value: "false" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: JWT_SECRET, sync: false }
-      - { key: TWO_FACTOR_ENCRYPTION_SECRET, sync: false }
-      - { key: INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: SMTP_USER, sync: false }
-      - { key: SMTP_PASS, sync: false }
-      - { key: SMTP_FROM, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
-      - { key: FRONTEND_BASE_URL, sync: false }
-      - { key: PUBLIC_AUTH_BASE_URL, sync: false }
+      - fromGroup: antcrowd-shared-cors
+      - fromGroup: antcrowd-brevo-smtp
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8080"
+      - key: COOKIE_NAME
+        value: antcrowd_session
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: PUBLIC_AUTH_BASE_URL
+        value: https://antcrowd.vercel.app/api/auth
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TWO_FACTOR_ENCRYPTION_SECRET
+        generateValue: true
+      - key: INTERNAL_SERVICE_TOKEN
+        generateValue: true
+      - key: PLATFORM_ADMIN_PASSWORD
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+
   - type: web
     name: antcrowd-vdp
     runtime: docker
     plan: free
     dockerfilePath: ./services/vdp-service/Dockerfile
     dockerContext: ./services/vdp-service
+    healthCheckPath: /ready
     envVars:
-      - { key: APP_ENV, value: production }
-      - { key: PORT, value: "8001" }
-      - { key: MIGRATE_ON_START, value: "true" }
-      - { key: MINIO_USE_SSL, value: "true" }
-      - { key: AUTH_SESSION_COOKIE_NAME, value: antcrowd_session }
-      - { key: DB_DSN, sync: false }
-      - { key: JWT_SECRET, sync: false }
-      - { key: MINIO_ENDPOINT, sync: false }
-      - { key: MINIO_BUCKET, sync: false }
-      - { key: MINIO_ACCESS_KEY, sync: false }
-      - { key: MINIO_SECRET_KEY, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGIN, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - fromGroup: antcrowd-brevo-smtp
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: "8001"
+      - key: MIGRATE_ON_START
+        value: "true"
+      - key: MINIO_USE_SSL
+        value: "true"
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: JWT_SECRET
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: SMTP_PASS
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: SMTP_PASS
+      - key: DB_DSN
+        sync: false
+      - key: MINIO_ENDPOINT
+        sync: false
+      - key: MINIO_BUCKET
+        sync: false
+      - key: MINIO_ACCESS_KEY
+        sync: false
+      - key: MINIO_SECRET_KEY
+        sync: false
+      - key: FROM_EMAIL
+        sync: false
+
   - type: web
     name: antcrowd-pen
     runtime: docker
     plan: free
     dockerfilePath: ./services/pen-service/backend/Dockerfile
     dockerContext: ./services/pen-service/backend
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8002" }
-      - { key: DB_DSN, sync: false }
-      - { key: JWT_SECRET, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ALLOW_ORIGINS, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: "8002"
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: JWT_SECRET
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DB_DSN
+        sync: false
+
   - type: web
     name: antcrowd-code
     runtime: docker
     plan: free
     dockerfilePath: ./services/code-service/Dockerfile
     dockerContext: ./services/code-service
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8080" }
-      - { key: ADDR, value: ":8080" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGIN, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: PORT
+        value: "8080"
+      - key: ADDR
+        value: ":8080"
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false
+
   - type: web
     name: antcrowd-trust-center
     runtime: docker
     plan: free
     dockerfilePath: ./services/trustCenter/Dockerfile
     dockerContext: ./services/trustCenter
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8009" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - key: PORT
+        value: "8009"
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false
+
   - type: web
     name: antcrowd-bug-bounty
     runtime: docker
     plan: free
     dockerfilePath: ./services/bug-bounty-service/Dockerfile
     dockerContext: ./services/bug-bounty-service
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8005" }
-      - { key: APP_PORT, value: "8005" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: PORT
+        value: "8005"
+      - key: APP_PORT
+        value: "8005"
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false
+
   - type: web
     name: antcrowd-ai-redteam
     runtime: docker
     plan: free
     dockerfilePath: ./services/ai-redteam-service/Dockerfile
     dockerContext: ./services/ai-redteam-service
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8004" }
-      - { key: APP_PORT, value: "8004" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: PORT
+        value: "8004"
+      - key: APP_PORT
+        value: "8004"
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false
+
   - type: web
     name: antcrowd-challenge
     runtime: docker
     plan: free
     dockerfilePath: ./services/challenge-service/Dockerfile
     dockerContext: ./services/challenge-service
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8003" }
-      - { key: APP_PORT, value: "8003" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: PORT
+        value: "8003"
+      - key: APP_PORT
+        value: "8003"
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false
+
   - type: web
     name: antcrowd-training
     runtime: docker
     plan: free
     dockerfilePath: ./services/training-service/backend/Dockerfile
     dockerContext: ./services/training-service/backend
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8000" }
-      - { key: ENVIRONMENT, value: production }
-      - { key: DATABASE_URL, sync: false }
-      - { key: JWT_SECRET_KEY, sync: false }
-      - { key: INITIAL_ADMIN_PASSWORD, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: PORT
+        value: "8000"
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: INITIAL_ADMIN_PASSWORD
+        generateValue: true
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false
+
   - type: web
     name: antcrowd-security-trust
     runtime: docker
     plan: free
     dockerfilePath: ./services/securityTrust/Dockerfile
     dockerContext: ./services/securityTrust
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8000" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: PORT
+        value: "8000"
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false
+
   - type: web
     name: antcrowd-grc
     runtime: docker
     plan: free
     dockerfilePath: ./services/GRC-service/Dockerfile
     dockerContext: ./services/GRC-service
+    healthCheckPath: /ready
     envVars:
-      - { key: PORT, value: "8000" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: SECRET_KEY, sync: false }
-      - { key: AUTH_SERVICE_INTROSPECT_URL, sync: false }
-      - { key: AUTH_INTERNAL_SERVICE_TOKEN, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
+      - fromGroup: antcrowd-shared-auth
+      - fromGroup: antcrowd-shared-cors
+      - key: PORT
+        value: "8000"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AUTH_INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: web
+          name: antcrowd-auth
+          envVarKey: INTERNAL_SERVICE_TOKEN
+      - key: DATABASE_URL
+        sync: false

@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build && mkdir -p dist_out/admin && cp -r dist/. dist_out/admin/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/admin/:path*", "destination": "/admin/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

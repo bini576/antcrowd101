@@ -1,0 +1,9 @@
+{
+  "installCommand": "npm install --legacy-peer-deps",
+  "buildCommand": "npm run build && mkdir -p dist_out/workspace/code && cp -r dist/. dist_out/workspace/code/ && cp -r dist/. dist_out/",
+  "outputDirectory": "dist_out",
+  "rewrites": [
+    { "source": "/workspace/code/:path*", "destination": "/workspace/code/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

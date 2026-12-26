@@ -25,9 +25,12 @@ services/main-frontend/
 **/.env
 **/.env.local
 **/.env.*.local
+.env.deploy
+.env.deploy.*
 
 # Build artifacts
 **/dist/
+**/dist_out/
 **/build/
 **/__pycache__/
 **/node_modules/
